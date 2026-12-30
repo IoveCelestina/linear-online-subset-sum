@@ -120,10 +120,10 @@ Two details about the bound are worth keeping in mind.
 
 [Luogu U769483](https://www.luogu.com.cn/problem/U769483) adds a score to this problem. A playlist for a new sum $x$ must contain today's song of length $a$. Remove it and let $j$ be the latest day used among the remaining songs, or zero for the empty playlist. We want the maximum of $i-j$ for each new $x$.
 
-Let $\operatorname{born}[y]$ be the first day on which $y$ was reachable, with $\operatorname{born}[0]=0$. The earliest possible $j$ is exactly $\operatorname{born}[x-a]$, so
+Let $t(y)$ be the first day on which $y$ was reachable, with $t(0)=0$. The code stores this date in `born[y]`. The earliest possible $j$ is exactly $t(x-a)$, so
 
 $$
-r_i=\sum_{x\in D_i}\bigl(i-\operatorname{born}[x-a_i]\bigr).
+r_i=\sum_{x\in D_i}\bigl(i-t(x-a_i)\bigr).
 $$
 
 Starting with $r_0=0$, the judge supplies encoded values $b_i$. We decode each one with `a[i] = b[i] ^ r[i-1]`, so the items must be processed in order.
@@ -162,7 +162,7 @@ The previous bitmap word may already contain today's new bits. The line `src ^= 
 
 ### Repeated weights
 
-Suppose today's weight $a$ last appeared on day $j$. If $\operatorname{born}[y]<j$, the copy from day $j$ already made $y+a$ reachable. It suffices to try predecessors from $D_j,\ldots,D_{i-1}$. Including $D_j$ is essential. For input weights $2,2$, day two needs the $2$ discovered on day one to produce $4$.
+Suppose today's weight $a$ last appeared on day $j$. If $t(y)<j$, the copy from day $j$ already made $y+a$ reachable. It suffices to try predecessors from $D_j,\ldots,D_{i-1}$. Including $D_j$ is essential. For input weights $2,2$, day two needs the $2$ discovered on day one to produce $4$.
 
 The optimized solver uses this shortcut only when $i-j\le3$. Each sum can then be scanned on at most three subsequent days. The arrays `born` and `order` and the day's score are updated immediately. The bitmap and $E$ can wait.
 
